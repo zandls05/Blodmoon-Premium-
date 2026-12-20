@@ -5,6 +5,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import org.bukkit.configuration.Configuration;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -30,6 +32,35 @@ public final class Cfg {
             }
         } catch (IOException ignored) {
             // sin valores por defecto
+        }
+        return yml;
+    }
+
+    /**
+     * Como load(), pero ademas AGREGA al archivo del servidor las claves que le falten
+     * (por ejemplo al actualizar el plugin). Asi getString(clave, "") nunca devuelve vacio
+     * por una clave nueva que el archivo viejo no tiene.
+     */
+    public static YamlConfiguration loadMerged(JavaPlugin plugin, String name) {
+        YamlConfiguration yml = load(plugin, name);
+        Configuration defs = yml.getDefaults();
+        if (defs == null) {
+            return yml;
+        }
+        boolean changed = false;
+        for (String key : defs.getKeys(true)) {
+            Object val = defs.get(key);
+            if (val instanceof ConfigurationSection) {
+                continue;
+            }
+            if (!yml.contains(key, true)) {
+                yml.set(key, val);
+                changed = true;
+            }
+        }
+        if (changed) {
+            save(plugin, yml, name);
+            plugin.getLogger().info("[Config] Se agregaron claves nuevas a " + name);
         }
         return yml;
     }
