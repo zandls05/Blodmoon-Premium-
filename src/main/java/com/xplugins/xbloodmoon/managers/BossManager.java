@@ -316,12 +316,20 @@ public class BossManager implements Listener {
         int count = cfg.getInt("abilities.summon.count", 4);
         int wave = Math.max(1, plugin.getWaveManager().getWave(world));
         Player target = nearest(world, boss.getLocation(), 64);
+        WaveManager wm = plugin.getWaveManager();
+        int maxMinions = cfg.getInt("abilities.summon.max-minions", 12);
+        int near = wm.aliveNear(world, boss.getLocation(), 40);
         for (int i = 0; i < count; i++) {
-            Location spot = plugin.getWaveManager().findSpot(world, boss.getLocation(), 3, 8);
+            if (near >= maxMinions || !wm.hasRoom(world)) {
+                break;
+            }
+            Location spot = wm.findSpot(world, boss.getLocation(), 3, 8);
             if (spot == null) {
                 continue;
             }
-            plugin.getWaveManager().spawnHordeMob(world, spot, wave, target);
+            if (wm.spawnHordeMob(world, spot, wave, target) != null) {
+                near++;
+            }
         }
         String chat = Text.color(plugin.getLang().getString("boss.summon-chat", "").replace("%name%", d.name));
         for (Player p : world.getPlayers()) {
