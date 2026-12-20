@@ -1,0 +1,24 @@
+name: xBloodMoon
+version: '${version}'
+main: com.xplugins.xbloodmoon.XBloodMoon
+api-version: '26.3'
+authors: [xPlugin]
+description: Advanced Blood Moon system with waves, boss, altar and essence shop.
+load: POSTWORLD
+softdepend: [WorldGuard]
+
+commands:
+  bloodmoon:
+    description: Comandos principales de xBloodMoon.
+    aliases: [bm]
+
+permissions:
+  xbloodmoon.admin:
+    description: Permite administrar el plugin xBloodMoon.
+    default: op
+  xbloodmoon.shop:
+    description: Permite abrir la tienda de Blood Essence.
+    default: true
+  xbloodmoon.bypass.sleep:
+    description: Permite dormir durante la Blood Moon.
+    default: false

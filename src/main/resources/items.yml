@@ -1,0 +1,40 @@
+#  xBloodMoon - Items Configuration
+#
+#  MATERIAL: cualquier material de Minecraft (REDSTONE, DIAMOND...) o
+#            cabeza personalizada: basehead-<base64>
+#  COLORES:  clasicos (&c &l) y HEX (&#FF0000)
+#  ENCHANTMENTS: usa el nombre de la clave de Minecraft: sharpness, luck_of_the_sea...
+#  SONIDOS: usa la clave de Minecraft con puntos: entity.experience_orb.pickup
+#
+#  NOTA: ya NO uses nombres tipo ENTITY_EXPERIENCE_ORB_PICKUP (formato viejo).
+
+items:
+
+  blood-essence:
+    material: "basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzIyMzQ3YmEzZjA4YWYwZTVlMjhiZTRlMzRhMjViNDM4OGFmNGY4NzE5MzNhMGRhNzlkMDlkODllNWVmNiJ9fX0="
+    name: "&#FF0000&lBlood &f&lEssence"
+    amount: 1
+    lore:
+      - ""
+      - "&#FF4444 A dark essence extracted"
+      - "&#FF4444 from the soul of a monster"
+      - "&#880000 slain during the Blood Moon."
+      - ""
+      - "&#FF0000&l✦ &7Rarity: &#FF0000&lBlood"
+      - ""
+    # Brillo de encantamiento (sin encantamiento falso)
+    glow: true
+    # Para resource packs. -1 = desactivado
+    custom-model-data: -1
+    # Ejemplo: enchantments: { sharpness: 1 }
+    enchantments: {}
+    # HIDE_ENCHANTS | HIDE_ATTRIBUTES | HIDE_UNBREAKABLE | HIDE_ALL ...
+    hide-flags:
+      - "HIDE_ALL"
+    # Probabilidad (0-100) de soltar este item al morir un monstruo
+    drop-chance: 10.0
+    drop-sound:
+      enabled: true
+      sound: "entity.experience_orb.pickup"
+      volume: 1.0
+      pitch: 0.5

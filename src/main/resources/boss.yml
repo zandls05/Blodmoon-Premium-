@@ -1,0 +1,59 @@
+#  xBloodMoon - Boss de la Blood Moon
+enabled: true
+
+# Aparece cuando empieza esta oleada (ver waves.yml)
+spawn-wave: 5
+# Probabilidad (0-100) de que aparezca esa noche
+chance: 100
+
+name: "&#8B0000&lRey de la Sangre"
+# ZOMBIE | HUSK | SKELETON | WITHER_SKELETON | STRAY ...
+type: ZOMBIE
+
+stats:
+  health: 400.0
+  damage: 14.0
+  speed: 0.30
+  scale: 2.0
+  armor: 10.0
+  knockback-resistance: 0.8
+  follow-range: 64.0
+
+equipment:
+  armor: NETHERITE
+  weapon: NETHERITE_SWORD
+  protection: 4
+  sharpness: 5
+
+bossbar:
+  # Jugadores dentro de este radio ven la barra
+  range: 100.0
+
+abilities:
+  summon:
+    enabled: true
+    interval-seconds: 15
+    count: 4
+  slam:
+    enabled: true
+    interval-seconds: 10
+    trigger-radius: 5.0
+    radius: 6.0
+    damage: 8.0
+  fury:
+    enabled: true
+    health-percent: 50
+    speed-multiplier: 1.4
+    damage-multiplier: 1.5
+
+rewards:
+  # Blood Essence soltadas al morir
+  essence-amount: 32
+  # Extra para el jugador que mas dano hizo
+  top-damager-bonus-essence: 16
+  exp: 500
+  # Comandos (%player% = nombre)
+  commands-participants: []
+  commands-top: []
+  # Items extra: se editan en el juego con /bm boss rewards
+  items: []

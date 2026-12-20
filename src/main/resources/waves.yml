@@ -1,0 +1,49 @@
+#  xBloodMoon - Hordas por oleadas
+enabled: true
+
+# Segundos desde que empieza la Blood Moon hasta la primera oleada
+first-wave-delay-seconds: 30
+# Segundos entre oleadas
+interval-seconds: 75
+# Maximo de oleadas (0 = hasta el amanecer)
+max-waves: 0
+
+# Distancia (bloques) a la que aparecen los mobs respecto al jugador
+spawn-radius:
+  min: 12
+  max: 26
+
+# Cantidad de mobs POR JUGADOR en cada oleada
+mobs-per-player:
+  base: 4
+  per-wave: 2
+  max: 28
+
+# Limite total de mobs de horda vivos por mundo (anti-lag)
+max-alive-total: 120
+
+# Tipos de mob y su peso (probabilidad relativa)
+mobs:
+  ZOMBIE: 60
+  SKELETON: 40
+
+# Escalado por oleada
+scaling:
+  extra-health-per-wave: 2.0
+  max-extra-health: 30.0
+  damage-multiplier-per-wave: 0.08
+  max-damage-multiplier: 3.0
+  speed-multiplier: 1.15
+  follow-range: 48.0
+
+# Equipo segun la oleada. Se usa el tier mas alto cuyo from-wave <= oleada actual.
+# armor: LEATHER | CHAINMAIL | IRON | GOLDEN | DIAMOND | NETHERITE
+equipment-tiers:
+  - { from-wave: 1, armor: LEATHER,   sword: STONE_SWORD,     protection: 0, sharpness: 0, power: 0 }
+  - { from-wave: 3, armor: IRON,      sword: IRON_SWORD,      protection: 1, sharpness: 1, power: 1 }
+  - { from-wave: 6, armor: DIAMOND,   sword: DIAMOND_SWORD,   protection: 3, sharpness: 3, power: 3 }
+  - { from-wave: 9, armor: NETHERITE, sword: NETHERITE_SWORD, protection: 4, sharpness: 5, power: 5 }
+
+# Barra de progreso de oleadas
+bossbar:
+  enabled: true

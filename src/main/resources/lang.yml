@@ -1,0 +1,141 @@
+#  xBloodMoon - Messages & Titles
+#  Soporta colores clasicos (&c) y HEX (&#FFFFFF)
+
+prefix: "&#FF0000[xBloodMoon] &f"
+
+messages:
+  no-permission: "&cNo tienes permiso para ejecutar este comando."
+  reloaded: "&aConfiguracion y mensajes recargados."
+  forced-start: "&aHas forzado el inicio de la Blood Moon en tu mundo."
+  forced-stop: "&cHas detenido la Blood Moon en tu mundo."
+  already-active: "&eLa Blood Moon ya esta activa en este mundo."
+  not-active: "&eLa Blood Moon no esta activa en este mundo."
+  not-allowed-world: "&cEste mundo no admite eventos de Blood Moon."
+  console-player-only: "&cSolo los jugadores pueden usar este comando."
+  invalid-command: "&cComando invalido. Usa /bm help."
+  wave-skipped: "&aSe ha lanzado la siguiente oleada."
+  boss-spawned: "&aBoss invocado."
+  boss-killed: "&cBoss eliminado."
+  boss-none: "&eNo hay boss activo en este mundo."
+  boss-already: "&eYa hay un boss activo en este mundo."
+  boss-disabled: "&cEl boss esta desactivado en boss.yml."
+  altar-spawned: "&aAltar creado."
+  altar-removed: "&cAltar eliminado."
+  altar-none: "&eNo hay altar activo en este mundo."
+  altar-failed: "&cNo se encontro un lugar valido para el altar."
+  editor-saved: "&aItems guardados."
+  need-event: "&eEste comando solo funciona con la Blood Moon activa."
+
+sleep:
+  blocked: "&c&lNo puedes dormir! &7La Blood Moon no te dejara descansar."
+
+waves:
+  title: "&#FF0000Oleada %wave%"
+  subtitle: "&cSe acercan las hordas..."
+  bar: "&c&lOleada &f%wave% &8| &7Proxima en &f%time%s"
+  bar-waiting: "&c&lBlood Moon &8| &7Primera oleada en &f%time%s"
+
+boss:
+  spawn-title: "&4&l%name%"
+  spawn-subtitle: "&cHa despertado..."
+  spawn-chat: "&4&l[BOSS] &c%name% &7ha aparecido!"
+  fury-chat: "&4&l[BOSS] &c%name% &7entra en &4&lFURIA&7!"
+  summon-chat: "&4&l[BOSS] &c%name% &7invoca a sus siervos!"
+  death-chat: "&a&l[BOSS] &f%name% &7ha sido derrotado!"
+  top-damage: "&7Mayor dano: &f%player% &8(&c%damage%&8)"
+  reward-bonus: "&aRecibiste una recompensa extra por el mayor dano!"
+  editor-title: "&8Recompensas del Boss"
+
+altar:
+  spawn-title: "&5&lAltar de Sangre"
+  spawn-subtitle: "&7Defiendelo para conseguir recompensas"
+  spawn-chat: "&5&l[ALTAR] &7Ha aparecido un altar cerca de &f%x%, %z%&7!"
+  bar: "&5&lAltar de Sangre &8| &f%percent%%  &7(%players% defendiendo)"
+  hologram-title: "&5&lAltar de Sangre"
+  hologram-line: "&7Progreso: &f%percent%%"
+  complete-chat: "&5&l[ALTAR] &aEl altar fue defendido! Recompensas entregadas."
+  fail-chat: "&5&l[ALTAR] &cEl altar se desvanecio..."
+  reward-chat: "&aRecibiste &f%essence% &aBlood Essence por defender el altar."
+  editor-title: "&8Recompensas del Altar"
+
+shop:
+  title: "&#FF0000&lTienda de Blood Essence"
+  editor-title: "&8[Editor] Tienda de Blood Essence"
+  balance: "&7Tienes &c%amount% &7Blood Essence"
+  price-line: "&7Precio: &c%price% &fBlood Essence"
+  limit-line: "&7Limite: &f%used%&7/&f%limit%"
+  cooldown-line: "&7Enfriamiento: &f%seconds%s"
+  no-permission-line: "&cNo tienes permiso para esto"
+  editor-hint: "&8Q &7= fijar precio"
+  editor-price: "&8[Editor] &7Precio: &c%price%"
+  bought: "&aCompraste &f%item% &apor &c%price% &aBlood Essence."
+  not-enough: "&cNo tienes suficientes Blood Essence. Necesitas &f%price%&c."
+  limit-reached: "&cYa alcanzaste el limite de compras de este item."
+  on-cooldown: "&cDebes esperar &f%seconds%s &cpara comprarlo otra vez."
+  inventory-full: "&cTu inventario esta lleno."
+  no-perm: "&cNo tienes permiso para comprar esto."
+  price-prompt: "&eEscribe en el chat el nuevo precio (numero entero) o &fcancelar&e."
+  price-set: "&aPrecio actualizado a &f%price%&a."
+  price-invalid: "&cNumero invalido."
+  price-cancelled: "&7Cancelado."
+  saved: "&aTienda guardada (%count% items)."
+
+help:
+  admin:
+    - "&8&m----------------------------------------"
+    - ""
+    - "&c   ☠ &lxBloodMoon Admin Help &c☠"
+    - ""
+    - "&c/bm start &8- &fInicia la Blood Moon."
+    - "&c/bm stop &8- &fDetiene la Blood Moon."
+    - "&c/bm reload &8- &fRecarga la configuracion."
+    - "&c/bm wave &8- &fLanza la siguiente oleada."
+    - "&c/bm boss <spawn|kill|rewards> &8- &fGestiona el boss."
+    - "&c/bm altar <spawn|remove|rewards> &8- &fGestiona el altar."
+    - "&c/bm shop &8- &fAbre la tienda."
+    - "&c/bm shop edit &8- &fEditor de la tienda."
+    - ""
+    - "&8&m----------------------------------------"
+  default:
+    - "&8&m----------------------------------------"
+    - ""
+    - "&c          ☠ &lxBloodMoon&c ☠"
+    - ""
+    - "&7Cuidado con la noche, los monstruos son mas fuertes!"
+    - "&c/bm shop &8- &fTienda de Blood Essence."
+    - ""
+    - "&8&m----------------------------------------"
+
+# Avisos de Discord (el webhook se configura en config.yml). Dejar vacio = no se envia.
+# Variables: %world% = mundo, %boss% = nombre del boss
+discord:
+  start: "La Blood Moon ha salido en el mundo: **%world%**"
+  end: "La Blood Moon ha terminado en el mundo: **%world%**"
+  boss-spawn: "El boss **%boss%** ha aparecido en **%world%**"
+  boss-death: "El boss **%boss%** ha sido derrotado en **%world%**"
+
+# NOTA: cualquier mensaje de chat que dejes vacio ("") simplemente no se envia.
+
+announcements:
+  start:
+    title: "&#FF0000Blood Moon!"
+    subtitle: "&cNo podras dormir esta noche..."
+    chat: "&#FF0000La Blood Moon ha salido. Sobrevive hasta el amanecer!"
+  end:
+    title: "&#00FF00Amanecer"
+    subtitle: "&aSobreviviste a la noche."
+    chat: "&aLa Blood Moon ha terminado. Ya puedes descansar."
+  top-killers:
+    none: " &7Sin kills notables esta noche..."
+    empty-player: "Nadie"
+    empty-kills: "0"
+    unknown-player: "Desconocido"
+    lines:
+      - '&8(&#FF0000☠&8) &f&lTOP &8► &#FF0000&lKILLERS DE LA NOCHE&r &8(&#FF0000☠&8)'
+      - ''
+      - '&e#1 &8▸ &f%top_player_1% &8(&c%top_kills_1%&8)'
+      - '&6#2 &8▸ &f%top_player_2% &8(&c%top_kills_2%&8)'
+      - '&c#3 &8▸ &f%top_player_3% &8(&c%top_kills_3%&8)'
+      - '&7#4 &8▸ &f%top_player_4% &8(&c%top_kills_4%&8)'
+      - '&7#5 &8▸ &f%top_player_5% &8(&c%top_kills_5%&8)'
+      - ''

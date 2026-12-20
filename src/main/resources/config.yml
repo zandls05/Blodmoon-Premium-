@@ -1,0 +1,67 @@
+#           ___ _                 _
+#  __  __ / __\ | ___   ___   __| | /\/\   ___   ___  _ __
+#  \ \/ //__\// |/ _ \ / _ \ / _` |/    \ / _ \ / _ \| '_ \
+#   >  </ \/  \ | (_) | (_) | (_| / /\/\ \ (_) | (_) | | | |
+#  /_/\_\_____/_|\___/ \___/ \__,_\/    \/\___/ \___/|_| |_|
+#               xBloodMoon - Main Configuration
+#
+#  Otros archivos: waves.yml (hordas), boss.yml (jefe), altar.yml (altar),
+#  shop.yml (tienda, se edita dentro del juego con /bm shop edit),
+#  items.yml (Blood Essence), lang.yml (mensajes)
+
+# Base Event Configuration
+bloodmoon:
+  # Chance of a Blood Moon occurring at nightfall (0-100)
+  chance: 25.0
+  # List of worlds where the event is allowed
+  allowed-worlds:
+    - "world"
+  # Worlds where the Blood Moon is strictly blocked
+  blocked-worlds:
+    - "world_the_end"
+  # Time when Blood Moon starts
+  start-time: 13000
+
+# Bloqueo de sueno durante la Blood Moon
+sleep-block:
+  enabled: true
+  # Dano que recibe el jugador al intentar dormir (0 = ninguno)
+  damage: 0.0
+  # Segundos entre mensajes para no spamear
+  message-cooldown-seconds: 3
+  # Sonido (clave de Minecraft) al intentar dormir. Vacio = sin sonido
+  sound: "entity.wither.ambient"
+
+# Permissions
+permissions:
+  # Permission to use administrative /bm commands
+  # Set to "default" to disable and let everyone use them
+  admin: "xbloodmoon.admin"
+
+# Anti-Lag & Entities Configuration
+anti-lag:
+  # Maximum hostile monsters per chunk during Blood Moon (mobs naturales)
+  max-mobs-per-chunk: 15
+  # Prevent Creeper/TNT explosions from destroying blocks during the event
+  disable-explosion-block-damage: true
+  # Prevent mobs from picking up items to save CPU
+  disable-mob-item-pickup: true
+
+# Entity Modifiers (se aplican a mobs naturales durante la Blood Moon)
+modifiers:
+  damage-multiplier: 2.0
+  speed-multiplier: 1.5
+
+# Discord Configuration (Async Logging)
+discord:
+  enabled: false
+  webhook-url: "YOUR_WEBHOOK_URL_HERE"
+  avatar-url: "https://crafatar.com/avatars/069a79f4-44e9-4726-a5be-fca90e38aaf5?overlay=true"
+  bot-name: "xBloodMoon Logger"
+  embed-title: "Blood Moon!"
+  embed-color: 10038562
+
+# Top Killers Configuration
+top-killers:
+  enabled: true
+  max-players-shown: 5

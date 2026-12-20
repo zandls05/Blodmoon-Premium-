@@ -1,0 +1,32 @@
+#  xBloodMoon - Altar de Sangre
+enabled: true
+# Probabilidad (0-100) de que aparezca un altar esa noche
+chance: 100
+# Segundos desde el inicio de la Blood Moon hasta que aparece
+spawn-after-seconds: 120
+# Material del bloque del altar
+block: CRYING_OBSIDIAN
+
+# Distancia respecto a un jugador al azar
+distance:
+  min: 30
+  max: 60
+
+# Radio (bloques) para contar como "defendiendo"
+radius: 8.0
+# Segundos de defensa necesarios
+duration-seconds: 180
+# Progreso que se pierde por segundo si nadie esta cerca
+decay-per-second: 1
+
+# Hordas extra que atacan el altar
+extra-waves:
+  interval-seconds: 20
+  base-mobs: 4
+  per-extra-player: 2
+
+rewards:
+  essence-per-player: 20
+  commands: []
+  # Items extra: se editan en el juego con /bm altar rewards
+  items: []

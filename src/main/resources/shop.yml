@@ -1,0 +1,23 @@
+#  xBloodMoon - Tienda de Blood Essence
+#  Se edita DENTRO del juego con /bm shop edit (arrastra items, Q = fijar precio).
+#  Opciones extra por item (limit, cooldown, permission, commands) se escriben aqui
+#  debajo de cada item. NO borres la linea "item:".
+
+settings:
+  rows: 5
+  default-price: 10
+  # Material de relleno (NONE = sin relleno)
+  filler: BLACK_STAINED_GLASS_PANE
+  buy-sound: "entity.player.levelup"
+
+# Ejemplo de entrada (la crea el editor automaticamente):
+# items:
+#   a1b2c3d4:
+#     slot: 10
+#     price: 25
+#     item: <base64>
+#     limit: -1          # compras maximas por jugador (-1 = ilimitado)
+#     cooldown: 0        # segundos entre compras
+#     permission: ""
+#     commands: []       # si hay comandos se ejecutan EN VEZ de dar el item
+items: {}
