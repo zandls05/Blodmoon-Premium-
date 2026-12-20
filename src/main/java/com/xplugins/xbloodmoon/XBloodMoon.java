@@ -39,7 +39,7 @@ public final class XBloodMoon extends JavaPlugin {
     public void onEnable() {
         instance = this;
         saveDefaultConfig();
-        langConfig = Cfg.load(this, "lang.yml");
+        langConfig = Cfg.loadMerged(this, "lang.yml");
         dataManager = new DataManager(this);
         itemManager = new ItemManager(this);
         worldGuardHook = new WorldGuardHook();
@@ -81,7 +81,7 @@ public final class XBloodMoon extends JavaPlugin {
 
     public void reloadPlugin() {
         reloadConfig();
-        langConfig = Cfg.load(this, "lang.yml");
+        langConfig = Cfg.loadMerged(this, "lang.yml");
         itemManager.reload();
         discordWebhookManager.reloadConfig();
         waveManager.reload();
