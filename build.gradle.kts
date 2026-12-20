@@ -18,8 +18,8 @@ repositories {
 }
 
 dependencies {
-    // "build.+" resuelve la ultima build de 26.3 (ver papermc.io/news/26-1)
-    compileOnly("io.papermc.paper:paper-api:26.3.build.+")
+    // "build.+" resuelve la ultima build de 26.1.2 (ver papermc.io/news/26-1)
+    compileOnly("io.papermc.paper:paper-api:26.1.2.build.+")
     compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.9")
     compileOnly("com.sk89q.worldedit:worldedit-bukkit:7.2.15")
 }
