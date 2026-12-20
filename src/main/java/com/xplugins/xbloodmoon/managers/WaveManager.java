@@ -147,8 +147,12 @@ public class WaveManager {
             return e == null || !e.isValid() || e.isDead();
         });
 
+        if (st.seconds % 5 == 0) {
+            despawnFar(world);
+        }
+
         int first = cfg.getInt("first-wave-delay-seconds", 30);
-        int interval = Math.max(5, cfg.getInt("interval-seconds", 75));
+        int interval = Math.max(5, cfg.getInt("interval-seconds", 90));
         int max = cfg.getInt("max-waves", 0);
 
         boolean finished = max > 0 && st.wave >= max;
@@ -226,29 +230,79 @@ public class WaveManager {
 
     private void spawnWaveFor(Player player, int wave) {
         World world = player.getWorld();
-        int base = cfg.getInt("mobs-per-player.base", 4);
-        int perWave = cfg.getInt("mobs-per-player.per-wave", 2);
-        int cap = cfg.getInt("mobs-per-player.max", 28);
+        int base = cfg.getInt("mobs-per-player.base", 3);
+        int perWave = cfg.getInt("mobs-per-player.per-wave", 1);
+        int cap = cfg.getInt("mobs-per-player.max", 16);
         int count = Math.min(cap, base + perWave * (wave - 1));
         int min = cfg.getInt("spawn-radius.min", 12);
         int max = Math.max(min + 1, cfg.getInt("spawn-radius.max", 26));
-        int maxAlive = cfg.getInt("max-alive-total", 120);
+        int maxAlive = cfg.getInt("max-alive-total", 60);
+        int perPlayerCap = cfg.getInt("max-alive-per-player", 25);
+        int near = aliveNear(world, player.getLocation(), 64);
 
         for (int i = 0; i < count; i++) {
-            if (aliveIn(world) >= maxAlive) {
+            if (aliveIn(world) >= maxAlive || near >= perPlayerCap) {
                 return;
             }
             Location spot = findSpot(world, player.getLocation(), min, max);
             if (spot == null) {
                 continue;
             }
-            spawnHordeMob(world, spot, wave, player);
+            if (spawnHordeMob(world, spot, wave, player) != null) {
+                near++;
+            }
         }
     }
 
     /** true si aun se pueden crear mobs de horda en este mundo (limite anti-lag). */
     public boolean hasRoom(World world) {
-        return aliveIn(world) < cfg.getInt("max-alive-total", 120);
+        return aliveIn(world) < cfg.getInt("max-alive-total", 60);
+    }
+
+    /** Mobs de horda vivos a menos de `radius` bloques de una ubicacion. */
+    public int aliveNear(World world, Location loc, double radius) {
+        double r2 = radius * radius;
+        int n = 0;
+        for (Map.Entry<UUID, String> en : horde.entrySet()) {
+            if (!en.getValue().equals(world.getName())) {
+                continue;
+            }
+            Entity e = Bukkit.getEntity(en.getKey());
+            if (e != null && e.getWorld().equals(world) && e.getLocation().distanceSquared(loc) <= r2) {
+                n++;
+            }
+        }
+        return n;
+    }
+
+    /** Elimina los mobs de horda que quedaron lejos de todos los jugadores (evita acumulacion). */
+    private void despawnFar(World world) {
+        double dist = cfg.getDouble("despawn-distance", 96.0);
+        double d2 = dist * dist;
+        List<Player> players = world.getPlayers();
+        java.util.Iterator<Map.Entry<UUID, String>> it = horde.entrySet().iterator();
+        while (it.hasNext()) {
+            Map.Entry<UUID, String> en = it.next();
+            if (!en.getValue().equals(world.getName())) {
+                continue;
+            }
+            Entity e = Bukkit.getEntity(en.getKey());
+            if (e == null) {
+                it.remove();
+                continue;
+            }
+            boolean near = false;
+            for (Player p : players) {
+                if (p.getLocation().distanceSquared(e.getLocation()) <= d2) {
+                    near = true;
+                    break;
+                }
+            }
+            if (!near) {
+                e.remove();
+                it.remove();
+            }
+        }
     }
 
     public int aliveIn(World world) {
