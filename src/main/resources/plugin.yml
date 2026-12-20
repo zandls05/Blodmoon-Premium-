@@ -1,7 +1,7 @@
 name: xBloodMoon
 version: '${version}'
 main: com.xplugins.xbloodmoon.XBloodMoon
-api-version: '26.3'
+api-version: '26.1'
 authors: [xPlugin]
 description: Advanced Blood Moon system with waves, boss, altar and essence shop.
 load: POSTWORLD
