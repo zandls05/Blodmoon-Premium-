@@ -321,7 +321,7 @@ public class ShopManager implements Listener {
                 ItemStack it = e.getCurrentItem();
                 if (it != null && !it.getType().isAir()) {
                     pendingSlot.put(p.getUniqueId(), e.getRawSlot());
-                    Bukkit.getScheduler().runTask(plugin, p::closeInventory);
+                    Bukkit.getScheduler().runTask(plugin, () -> p.closeInventory());
                 }
             }
         }
